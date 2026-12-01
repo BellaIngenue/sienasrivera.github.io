@@ -1,4 +1,4 @@
-title: "Siena Rivera Studio"
+title: "Siena Rivera's' Studio"
 subtitle: "Research · Science · Education · Creativity"
 name: "Siena Rivera Studio"
 description: "An independent research and creative education studio exploring science, data, learning, and ideas."
@@ -81,6 +81,10 @@ footer:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/bellaingenue"
+    - label: "LinkedIn"
+      icon: "fab fa-fw fa-linkedin"
+      url: "https://www.linkedin.com/in/sienasrivera/"
+      
 
 atom_feed:
   hide: true

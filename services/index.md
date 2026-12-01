@@ -19,4 +19,4 @@ Introductory statistics, research methods, and programming education.
 
 **Availability and project scope:** Services are offered by inquiry. Please describe your goals, timeline, and preferred deliverables using the contact link below.
 
-[Contact the studio](mailto:hello@sienasrivera.website)
+[Contact the studio](mailto:sienasrivera@gmail.com)

@@ -9,4 +9,4 @@ The studio brings together interests in cognitive science, statistics, programmi
 
 Its projects share a common purpose: making complex ideas easier to explore, understand, and use.
 
-[Get in touch](mailto:hello@sienasrivera.website).
+[Get in touch](mailto:sienasrivera@gmail.com).
