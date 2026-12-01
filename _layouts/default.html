@@ -1,37 +1,31 @@
 ---
 ---
-{%- assign locale = page.locale | default: layout.locale | default: site.locale %}
-
 <!doctype html>
-{% include copyright.html %}
-<html lang="{{ locale | replace: '_', '-' | default: 'en' }}" class="no-js" dir="{{ page.direction | default: layout.direction | default: site.direction | default: 'ltr' }}">
+<html lang="{{ site.locale | slice: 0,2 | default: 'en' }}" class="no-js">
   <head>
-    {% include head.html locale=locale %}
-    {% include head/custom.html %}
+    {% include head.html %}
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("studio-theme");
+          var preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = saved || preferred;
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   </head>
-
-  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
-    {% include_cached skip-links.html locale=locale %}
-    {% include_cached masthead.html locale=locale %}
-
-    <div class="initial-content">
+  <body class="layout--{{ page.layout | default: 'single' }}">
+    {% include_cached skip-links.html %}
+    {% include_cached masthead.html %}
+    <main id="main" class="initial-content" role="main">
       {{ content }}
-      {% include after-content.html %}
-    </div>
-
-    {% if site.search == true %}
-      <div class="search-content">
-        {% include_cached search/search_form.html locale=locale %}
-      </div>
-    {% endif %}
-
-    <div id="footer" class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include_cached footer.html locale=locale %}
-      </footer>
-    </div>
-
-    {% include scripts.html locale=locale %}
+    </main>
+    {% include_cached footer.html %}
+    {% include scripts.html %}
+    <script src="{{ '/assets/js/theme-toggle.js' | relative_url }}" defer></script>
   </body>
 </html>
