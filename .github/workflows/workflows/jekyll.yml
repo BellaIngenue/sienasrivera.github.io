@@ -2,7 +2,7 @@ name: Deploy Jekyll site to Pages
 
 on:
   push:
-    branches: ["main"] # Change to "master" if your default branch uses it
+    branches: ["master"] 
   workflow_dispatch:
 
 permissions:
